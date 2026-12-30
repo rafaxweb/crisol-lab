@@ -623,7 +623,7 @@ def test_errores_jsonrpc() -> None:
 def test_proceso_stdio_real() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         entorno = dict(os.environ)
-        entorno["APRENDEDOR_CLIENTE"] = "prueba-stdio"
+        entorno["CRISOL_CLIENTE"] = "prueba-stdio"
         entorno["APRENDEDOR_REGISTRO"] = str(Path(tmp) / "registro.json")
         entorno["APRENDEDOR_PROPIETARIOS"] = str(Path(tmp) / "propietarios.json")
         peticiones = [
@@ -654,7 +654,7 @@ def test_proceso_stdio_real() -> None:
         assert not (Path(tmp) / "registro.json").exists()  # sin laboratorios
 
         sin_cliente = dict(entorno)
-        sin_cliente.pop("APRENDEDOR_CLIENTE")
+        sin_cliente.pop("CRISOL_CLIENTE")
         malo = subprocess.run(
             [sys.executable, "-m", "servicio.mcp"],
             input="",
@@ -667,16 +667,18 @@ def test_proceso_stdio_real() -> None:
         )
         assert malo.returncode == 2
         assert malo.stdout == ""
-        assert "APRENDEDOR_CLIENTE" in malo.stderr
+        assert "CRISOL_CLIENTE" in malo.stderr
 
 
 def test_version_de_interfaz_en_pyproject() -> None:
     datos = tomllib.loads((RAIZ / "pyproject.toml").read_text(encoding="utf-8"))
-    assert datos["tool"]["aprendedor-laboratorio"]["mcp_interfaz"] == VERSION_INTERFAZ
+    assert datos["tool"]["crisol-lab"]["mcp_interfaz"] == VERSION_INTERFAZ
     assert (
-        datos["project"]["scripts"]["aprendedor-laboratorio-mcp"]
+        datos["project"]["scripts"]["crisol-mcp"]
         == "servicio.mcp:main"
     )
+    assert datos["project"]["name"] == "crisol-lab"
+    assert NOMBRE_SERVIDOR == "crisol"
     assert datos["project"]["dependencies"] == []
 
 

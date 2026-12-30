@@ -114,7 +114,7 @@ def _valor(argumentos: list[str], opcion: str) -> str:
 
 def _servicio_falso(
     *,
-    red_con_internet: str = "aprendedor-laboratorio-internet",
+    red_con_internet: str = "crisol-lab-internet",
     imagen: str = "python:3.12-alpine",
     recursos: Recursos | None = None,
 ) -> tuple[ServicioEntorno, DockerFalso]:

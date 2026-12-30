@@ -9,7 +9,7 @@ redes, ni Docker directo).
 Reglas de autorización aplicadas en **cada** operación:
 
 - el propietario del laboratorio se fija al arrancar el servidor para un
-  cliente (variable de entorno ``APRENDEDOR_CLIENTE``); no viaja como
+  cliente (variable de entorno ``CRISOL_CLIENTE``); no viaja como
   argumento de herramienta, así que un cliente no puede suplantar a otro;
 - un laboratorio de otro cliente, desconocido o caducado se deniega con el
   mismo mensaje genérico, sin revelar datos ni tocar el laboratorio ajeno;
@@ -22,7 +22,7 @@ según el transporte stdio de MCP. Se implementa el protocolo con
 de las revisiones legacy (hasta ``2025-11-25``). Solo biblioteca estándar.
 
 Versión de esta interfaz: ``VERSION_INTERFAZ`` (declarada también en
-``pyproject.toml`` bajo ``[tool.aprendedor-laboratorio]``).
+``pyproject.toml`` bajo ``[tool.crisol-lab]``).
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ from .entorno import (
 )
 
 VERSION_INTERFAZ = "1.0.0"
-NOMBRE_SERVIDOR = "aprendedor-laboratorio"
+NOMBRE_SERVIDOR = "crisol"
 
 # Revisiones del protocolo MCP con handshake ``initialize`` (legacy) que
 # entiende este servidor; se prefiere la más reciente.
@@ -696,17 +696,17 @@ def construir_servidor(
 
 def main() -> int:
     """Punto de entrada stdio. El cliente debe venir identificado por el host."""
-    propietario = os.environ.get("APRENDEDOR_CLIENTE", "").strip()
+    propietario = os.environ.get("CRISOL_CLIENTE", "").strip()
     if not propietario:
         print(
-            "falta APRENDEDOR_CLIENTE: el host debe identificar al cliente",
+            "falta CRISOL_CLIENTE: el host debe identificar al cliente",
             file=sys.stderr,
         )
         return 2
     registro = Path(
         os.environ.get(
             "APRENDEDOR_REGISTRO",
-            str(Path.home() / ".local/state/aprendedor-laboratorio/registro.json"),
+            str(Path.home() / ".local/state/crisol-lab/registro.json"),
         )
     )
     propietarios = Path(
@@ -719,7 +719,7 @@ def main() -> int:
         registro,
         propietarios,
         alertar=lambda mensaje: print(
-            f"aprendedor-laboratorio: {mensaje}", file=sys.stderr
+            f"crisol-lab: {mensaje}", file=sys.stderr
         ),
     )
     servidor.bucle(sys.stdin, sys.stdout)

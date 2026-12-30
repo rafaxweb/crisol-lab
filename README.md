@@ -1,7 +1,8 @@
-# Aprendedor · servicio de laboratorio (repo L)
+# Crisol (`crisol-lab`) · servicio de laboratorio (repo L)
 
-Servicio del host que administra los laboratorios temporales del Aprendedor.
+Crisol es el servicio del host que administra los laboratorios temporales del Aprendedor.
 El host es el dueño del ciclo de vida; el agente es solo cliente.
+Repositorio: `rafaxweb/crisol-lab`.
 
 ## Estado
 

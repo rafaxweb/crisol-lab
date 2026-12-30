@@ -38,10 +38,10 @@ import subprocess
 from dataclasses import dataclass, field
 from typing import Callable, Sequence
 
-TIPO_CONTENEDOR = "aprendedor-laboratorio"
+TIPO_CONTENEDOR = "crisol-lab"
 IMAGEN_POR_DEFECTO = "python:3.12-alpine"
 RED_SIN_INTERNET = "none"
-RED_CON_INTERNET_POR_DEFECTO = "aprendedor-laboratorio-internet"
+RED_CON_INTERNET_POR_DEFECTO = "crisol-lab-internet"
 USUARIO_POR_DEFECTO = "1000:1000"
 
 REDES_PROHIBIDAS = frozenset({"host", "bridge", "default", "none"})

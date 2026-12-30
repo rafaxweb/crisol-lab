@@ -1,12 +1,12 @@
 [project]
-name = "aprendedor-laboratorio"
+name = "crisol-lab"
 version = "0.1.0"
-description = "Servicio del host para laboratorios temporales del Aprendedor"
+description = "Crisol: servicio del host para laboratorios temporales del Aprendedor"
 requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
-aprendedor-laboratorio-mcp = "servicio.mcp:main"
+crisol-mcp = "servicio.mcp:main"
 
-[tool.aprendedor-laboratorio]
+[tool.crisol-lab]
 mcp_interfaz = "1.0.0"
